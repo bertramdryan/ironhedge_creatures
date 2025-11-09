@@ -1,0 +1,58 @@
+{% if not encountered %}
+  <div class="alert alert-warning parchment ringed mb-3">
+    <div class="d-flex justify-content-between">
+      <div><strong>No encounter.</strong> 2d10 roll = <code>{{ roll }}</code>, cutoff = <code>{{ cutoff }}</code>{% if race %} ({{ race }}){% endif %}.</div>
+      <div class="small text-body-secondary">Try again or raise the cutoff.</div>
+    </div>
+  </div>
+{% else %}
+  <div class="card creature-card parchment ringed">
+    {% if creature.image_url %}
+      <img class="banner" src="{{ creature.image_url }}" alt="{{ creature.name }}">
+    {% else %}
+      <img class="banner" src="https://picsum.photos/seed/{{ creature.id }}/800/450" alt="{{ creature.name }}">
+    {% endif %}
+    <span class="hp-pill">{{ creature.life_points }}</span>
+    <div class="encounter-pill">{{ creature.number_encountered }}</div>
+
+    <div class="card-body d-flex flex-column gap-2">
+      <div class="d-flex justify-content-between align-items-start">
+        <div class="me-2">
+          <div class="h5 mb-1">{{ creature.name }}</div>
+          <div class="small">
+            <span class="badge faction-{{ creature.race|lower|default:'other' }}">{{ creature.race }}</span>
+          </div>
+        </div>
+        <div class="text-end">
+          <div class="stat-badge stat-badge--hp" title="Life">{{ creature.life_points }}</div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-1 small">
+        <span class="stat-badge stat-badge--kp" title="Kill Points">{{ creature.kill_points }}</span>
+        <span class="stat-badge stat-badge--spd" title="Speed (mph)">{{ creature.speed_mph }}</span>
+        <span class="badge text-bg-info" title="Armor">{% if creature.armor_type %}{{ creature.armor_type }}{% else %}—{% endif %}</span>
+        <span class="badge text-bg-secondary" title="Attacks">×{{ creature.number_of_attacks }}</span>
+      </div>
+
+      <div class="row g-2 small">
+        <div class="col-12"><span class="text-body-secondary">Attack:</span> <code class="text-body">{{ creature.attack_factor }}</code></div>
+        <div class="col-12"><span class="text-body-secondary">Defense:</span> <code class="text-body">{{ creature.defense_factor }}</code></div>
+        <div class="col-4"><span class="text-body-secondary">Str</span><br><span class="text-body">{{ creature.strength|default:"—" }}</span></div>
+        <div class="col-4"><span class="text-body-secondary">Int</span><br><span class="text-body">{{ creature.intelligence|default:"—" }}</span></div>
+        <div class="col-4"><span class="text-body-secondary">Dex</span><br><span class="text-body">{{ creature.dexterity|default:"—" }}</span></div>
+      </div>
+
+      <hr class="my-2">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="small text-body-secondary">
+          Encounter roll: <code>{{ roll }}</code> ≤ cutoff <code>{{ cutoff }}</code>{% if race %} ({{ race }}){% endif %}
+        </div>
+        <div class="fw-semibold">
+          Group size: <span class="stat-badge stat-badge--atk">{{ group_size }}</span>
+          <span class="small text-body-secondary">({{ creature.number_encountered|upper }})</span>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}

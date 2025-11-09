@@ -1,0 +1,354 @@
+/*
+  Ironhedge Theme — Middle-Earth / Bronze Age
+  Fonts:
+    Headings: Uncial Antiqua (fallback: Cinzel)
+    Body:     Libre Baskerville
+    UI:       Inter
+    Code:     Fira Code
+*/
+
+/* ========== ROOT TOKENS ========== */
+:root {
+  /* palette (light default) */
+  --ih-parchment: #f4efe2;
+  --ih-ink: #20170f;
+  --ih-bronze: #b07d39;
+  --ih-gold: #d6b47d;
+  --ih-moss: #3d5541;
+  --ih-oxide: #9c3f2b;
+  --ih-sky: #4d5c63;
+  --ih-border: #d8c8a8;
+
+  --ih-ring: 0 10px 24px rgba(0,0,0,.12);
+  --ih-radius: 12px;
+
+  /* bootstrap bridges */
+  --bs-body-bg: var(--ih-parchment);
+  --bs-body-color: var(--ih-ink);
+  --bs-primary: var(--ih-moss);
+  --bs-secondary: #5b6a61;
+  --bs-info: var(--ih-sky);
+  --bs-warning: var(--ih-gold);
+  --bs-danger: var(--ih-oxide);
+  --bs-border-color: var(--ih-border);
+  --bs-border-radius: var(--ih-radius);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ih-parchment: #0f1613;
+    --ih-ink: #f3e8ce;
+    --ih-bronze: #c78a3b;
+    --ih-gold: #d7be85;
+    --ih-moss: #506a58;
+    --ih-oxide: #c0624b;
+    --ih-sky: #7e8d96;
+    --ih-border: #2f3e37;
+
+    --bs-body-bg: var(--ih-parchment);
+    --bs-body-color: var(--ih-ink);
+    --bs-border-color: var(--ih-border);
+  }
+}
+
+/* ========== TYPOGRAPHY ========== */
+html { font-size: 16px; }
+body {
+  font-family: "Libre Baskerville", Georgia, serif;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  letter-spacing: .01em;
+  line-height: 1.5;
+  background-image:
+    radial-gradient(rgba(0,0,0,.03) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,.03) 1px, transparent 1px);
+  background-size: 42px 42px, 42px 42px;
+  background-position: 0 0, 21px 21px;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Uncial Antiqua", "Cinzel", serif;
+  letter-spacing: .02em;
+  color: var(--ih-gold);
+  margin-bottom: .25rem;
+}
+small, .small, .form-label, .badge { font-family: "Inter", system-ui, sans-serif; }
+
+code, kbd, pre, samp {
+  font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: color-mix(in srgb, var(--ih-sky) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ih-sky) 35%, transparent);
+  color: var(--ih-gold);
+  border-radius: 6px;
+  padding: .1rem .35rem;
+}
+
+/* ========== SURFACES ========== */
+.card, .parchment {
+  background: var(--ih-parchment);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--ih-radius);
+  box-shadow: var(--ih-ring);
+}
+.ringed { border: 1px solid var(--ih-bronze) !important; }
+
+.navbar {
+  background: linear-gradient(180deg, #15392f, #0f2a22);
+  border-bottom: 1px solid color-mix(in srgb, var(--ih-moss) 35%, black);
+}
+.navbar .nav-link, .navbar .navbar-brand { color: #e8dcc1 !important; }
+.navbar .nav-link:hover { color: var(--ih-gold) !important; }
+
+/* ========== FORMS ========== */
+.form-select, .form-control {
+  background: var(--ih-parchment);
+  border: 1px solid var(--bs-border-color);
+}
+.form-select:focus, .form-control:focus {
+  border-color: var(--ih-bronze);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--ih-bronze) 25%, transparent);
+}
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: var(--ih-moss);
+  --bs-btn-border-color: var(--ih-moss);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--ih-bronze) 55%, var(--ih-moss));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--ih-bronze) 55%, var(--ih-moss));
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--ih-gold);
+  --bs-btn-border-color: var(--ih-gold);
+  --bs-btn-hover-bg: var(--ih-gold);
+  --bs-btn-hover-color: var(--ih-parchment);
+}
+
+/* ========== GRID CARDS (encounter index) ========== */
+.creature-card {
+  position: relative;
+  overflow: hidden;
+}
+.creature-card .banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-top-left-radius: var(--ih-radius);
+  border-top-right-radius: var(--ih-radius);
+  border-bottom: 1px solid var(--bs-border-color);
+  background: color-mix(in srgb, var(--ih-sky) 10%, var(--ih-parchment));
+}
+.creature-card .hp-pill {
+  position: absolute;
+  top: .5rem; right: .5rem;
+  padding: .25rem .5rem;
+  border-radius: 999px;
+  background: var(--ih-oxide);
+  color: #fff;
+  font-weight: 700;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 4px 10px rgba(0,0,0,.2);
+}
+
+/* Stat chips */
+.stat-badge {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  font-size: .8rem;
+  line-height: 1;
+  padding: .2rem .5rem;
+  border-radius: 8px;
+  min-width: 1.6rem;
+  text-align: center;
+  color: #fff;
+}
+.stat-badge--hp  { background: var(--ih-oxide); }
+.stat-badge--kp  { background: var(--ih-gold); color: #1b140d; }
+.stat-badge--spd { background: var(--ih-moss); }
+.stat-badge--atk { background: color-mix(in srgb, var(--ih-sky) 60%, black 0%); }
+
+/* Faction badges */
+.badge.faction-man    { background: #b87b4b; color: #fff; }
+.badge.faction-elf    { background: #3c7769; color: #fff; }
+.badge.faction-dwarf  { background: #7a5a44; color: #fff; }
+.badge.faction-other  { background: #44514b; color: #f6edd6; }
+
+/* Pagination */
+.pagination .page-link {
+  color: var(--ih-gold);
+  background: transparent;
+  border-color: var(--ih-bronze);
+}
+.pagination .page-link:hover {
+  background: var(--ih-bronze);
+  color: var(--ih-parchment);
+}
+.pagination .active .page-link {
+  background: var(--ih-moss);
+  border-color: var(--ih-moss);
+  color: var(--ih-parchment);
+}
+
+/* Small screen comfort */
+@media (max-width: 576px) {
+  h1 { font-size: 1.35rem; }
+  .card { font-size: .95rem; }
+}
+
+/* ===== Ironhedge dark-mode readability fix ===== */
+@media (prefers-color-scheme: dark) {
+
+  /* Core text color */
+  :root {
+    --bs-body-bg: #0f1613;
+    --bs-body-color: #f8f1db;
+    --bs-secondary-color: #d6cbb1;
+    --bs-card-bg: #131b18;
+    --bs-card-border-color: #3b4b44;
+  }
+
+  /* Card & parchment surfaces */
+  .card,
+  .parchment {
+    background-color: var(--bs-card-bg) !important;
+    border-color: var(--bs-card-border-color) !important;
+    color: var(--bs-body-color) !important;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5 {
+    color: #f4e6b3 !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+  }
+
+  /* Table text / code / stats */
+  .text-body,
+  .text-body-secondary,
+  .fw-semibold,
+  .card .small,
+  .card code {
+    color: var(--bs-body-color) !important;
+  }
+
+  /* Code chip background */
+  code {
+    background: #2a201b !important;
+    border-color: #3b2d22 !important;
+  }
+
+  /* Badge readability */
+  .badge,
+  .badge.text-bg-secondary,
+  .badge.text-bg-info {
+    color: #fff !important;
+    filter: brightness(1.2);
+  }
+
+  /* Stat badges pop */
+  .stat-badge {
+    color: #fff;
+    filter: brightness(1.15) saturate(1.2);
+  }
+
+  /* Form & filter labels */
+  label,
+  .form-label,
+  select,
+  .form-select,
+  .btn {
+    color: var(--bs-body-color) !important;
+  }
+}
+
+.encounter-pill {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: var(--bs-warning);
+  color: #000;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  text-transform: uppercase;
+}
+
+.encounter-pill {
+  position: absolute;
+  top: .75rem; left: .75rem;
+  background: var(--bs-warning);
+  color: #000;
+  font-weight: 700;
+  font-size: .85rem;
+  padding: .25rem .5rem;
+  border-radius: .5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,.4);
+  text-transform: uppercase;
+}
+
+/* --- Compact, responsive creature cards --- */
+.banner-wrap {
+  position: relative;
+  border-top-left-radius: var(--ih-radius);
+  border-top-right-radius: var(--ih-radius);
+  overflow: hidden;
+}
+.banner {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+}
+.banner-overlay {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: .5rem .75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.75) 100%);
+}
+.banner-title {
+  color: #f6eed9;
+  font-weight: 700;
+  max-width: 70%;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65);
+}
+
+.pill {
+  position: absolute;
+  top: .6rem;
+  padding: .3rem .55rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: .85rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  color: #fff;
+}
+.pill-right { right: .6rem; background: var(--ih-oxide); } /* HP */
+.pill-left  { left:  .6rem; background: var(--ih-gold); color: #1b140d; } /* Encounter dice */
+
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .2rem .45rem;
+  border-radius: .5rem;
+  font-weight: 700;
+  font-size: .8rem;
+  line-height: 1;
+}
+.chip-kp   { background: var(--ih-gold);  color: #1b140d; }
+.chip-spd  { background: var(--ih-moss);  color: #fff; }
+.chip-armor{ background: var(--ih-sky);   color: var(--ih-ink); }
+.chip-attacks { background: #5b6a61; color: #fff; }
+
+/* Tighten card spacing on small screens, show more per row on big screens */
+@media (max-width: 575.98px) {
+  .card.creature-card { font-size: .95rem; }
+}
+
+
